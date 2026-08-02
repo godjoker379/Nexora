@@ -1,8 +1,11 @@
 import { useState } from "react";
 import "./App.css";
+import type { Todo } from "./db/database.ts";
 
 function App() {
-  const [list, setCount] = useState(["initial todo"]);
+ 
+
+  const [todos, setTodos] = useState<Todo[]>([]); 
   const [text, setText] = useState("");
 
   return (
@@ -14,14 +17,14 @@ function App() {
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") {
-            updateButton(list, setCount, text, setText);
+            updateButton(todos, setTodos, text, setText);
           }
         }}
       ></input>
       <h1>
         <ol>
-          {list.map((item, index) => (
-            <li key={index}>{item}</li>
+          {todos.map((todo) => (
+            <li key={todo.id}>{todo.value}</li>
           ))}
         </ol>
       </h1>
@@ -29,9 +32,12 @@ function App() {
   );
 }
 
-function updateButton(list, countSetFunc: Function, text: string, setTextFunc: Function) {
-  countSetFunc([...list, text]);
+
+
+function updateButton(todos: any, todoSetFunc: Function, text: string, setTextFunc: Function) {
+  todoSetFunc([...todos, {id: todos.length+1, value: text}]);
   setTextFunc("");
+  console.log(todos);
 }
 
 export default App;
